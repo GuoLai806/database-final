@@ -19,11 +19,17 @@ const sign=(name,size=19)=>'<svg aria-hidden="true" width="'+size+'" height="'+s
  book:'<path d="M3 4q4-2 9 1 5-3 9-1v15q-4-2-9 1-5-3-9-1ZM12 5v15"/>',copy:'<rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/>',play:'<path d="m7 4 13 8-13 8Z" fill="currentColor" stroke="none"/>',check:'<path d="m4 12 5 5L20 6"/>',star:'<path d="m12 2 3 6.4 7 .9-5.2 5 1.3 7L12 18l-6.1 3.3 1.3-7-5.2-5 7-.9Z"/>',stack:'<ellipse cx="12" cy="5" rx="9" ry="3.5"/><path d="M3 5v14c0 4.5 18 4.5 18 0V5M3 12c0 5 18 5 18 0"/>',print:'<path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/>',timer:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9m0 4 3 2M9 2h6m-3 0v3"/>',edit:'<path d="M5 15 16 4l4 4L9 19l-5 1zM13 7l4 4"/>'
 })[name]+'</svg>';
 const route=(v,s='')=>'#'+v+(s?'/'+s:''),lessonLink=(k,label)=>'<a href="#learn/'+k+'">'+H(label||ls[k].title)+'</a>';
-const sections=[['learn','学教材'],['practice','专项刷题'],['lab','SQL 实验室'],['exam','模拟考试'],['cheat','考前速记']];
+const sections=[['learn','读教材'],['practice','专项刷题'],['lab','SQL 实验室'],['exam','模拟考试'],['cheat','考前速记']];
 function theme(){document.documentElement.dataset.mode=settings.dark?'dark':'light';document.documentElement.style.setProperty('--zoom',[.96,1,1.14][settings.zoom]);put('theme',settings)}
 function nav(){
- let active=view==='wrong'?'practice':view==='examples'?'learn':view;
- byId('bar').innerHTML='<div class="topline">'+btn('menu',sign('menu'),'tool burger','','aria-label="打开教材目录"')+'<a class="brand" href="#learn/start"><img src="icon.svg" width="34" height="34" alt=""><strong>图解数据库</strong></a><nav class="tabs" aria-label="学习模式">'+sections.map(([a,b])=>'<a href="'+(a==='learn'?route(a,mem.last||'start'):route(a))+'" '+(active===a?'aria-current="page"':'')+'>'+b+'</a>').join('')+'</nav><div class="tools">'+btn('search',sign('search')+'<span>查知识点</span><kbd>⌘ K</kbd>','find','','aria-label="搜索教材、题目或例号"')+btn('tables',sign('stack')+'<span>三张表</span>','tool data','','aria-label="查看三张基准表"')+btn('size','Aa','tool font','','aria-label="切换字号"')+btn('night',sign(settings.dark?'sun':'moon'),'tool','','aria-label="切换夜间模式" aria-pressed="'+settings.dark+'"')+'</div></div><div class="readingbar"><i></i></div>'
+ const active=view==='wrong'?'practice':view==='examples'?'learn':view;
+ const menu=btn('menu',sign('menu',18)+'<span>目录</span>','bookmenu','','aria-label="打开学习目录"');
+ const links=sections.map(([a,b])=>'<a href="'+(a==='learn'?route(a,mem.last||'start'):route(a))+'" '+(active===a?'aria-current="page"':'')+'>'+b+'</a>').join('');
+ const controls=btn('search',sign('search'),'tool','','aria-label="搜索教材、题目或例号" title="搜索"')+
+    btn('tables',sign('stack'),'tool data','','aria-label="查看三张基准表" title="查阅三张表"')+
+    btn('size','Aa','tool font','','aria-label="切换字号" title="切换字号"')+
+    btn('night',sign(settings.dark?'sun':'moon'),'tool','','aria-label="切换夜间模式" title="日间与夜间" aria-pressed="'+settings.dark+'"');
+ byId('bar').innerHTML='<div class="topline">'+menu+'<a class="booktitle" href="#learn/start">图解数据库</a><nav class="tabs" aria-label="学习模式">'+links+'</nav><div class="tools">'+controls+'</div></div><div class="readingbar"><i></i></div>'
 }
 function meter(n,total){return '<div class="gauge"><i style="width:'+n/total*100+'%"></i></div>'}
 function directory(){
@@ -43,37 +49,78 @@ function codeFormat(sql){
  return sql.split(rx).map((t,i)=>i%2===0?H(t):'<span class="'+(t.startsWith("'")?'str':t.startsWith('--')?'comment':/^\d/.test(t)?'num':'kw')+'">'+H(t)+'</span>').join('')
 }
 function codeBox(s,opts={}){
- const {lang='sql',title='',action='',value='',sample=false}=opts;
+ const {lang='sql',title='',action='',value=''}=opts;
  const typ={math:'推导',paper:'课件语法 · 纸笔练习',template:'记忆骨架'}[lang]||'SQL';
- return '<figure class="codecard"><div class="codetop"><b>'+typ+'</b>'+(action?btn(action,sign('play',15)+(sample?'运行示例':'带到实验室'),'codebutton',value):'')+btn('copy',sign('copy',15)+'复制','codebutton')+'</div>'+(title?'<div class="codelead">'+H(title)+'</div>':'')+'<pre tabindex="0"><code>'+(lang==='math'?H(s):codeFormat(s))+'</code></pre><div class="inline-output"></div></figure>'
+ return '<figure class="codecard"><div class="codetop"><b>'+typ+'</b>'+(action?btn(action,sign('play',15)+'带到实验室','codebutton',value):'')+btn('copy',sign('copy',15)+'复制','codebutton')+'</div>'+(title?'<div class="codelead">'+H(title)+'</div>':'')+'<pre tabindex="0"><code>'+(lang==='math'?H(s):codeFormat(s))+'</code></pre><div class="inline-output"></div></figure>'
+}
+function mathText(v){
+ return H(v).replace(/([σπ])_\{([^{}]+)\}/g,'$1<sub>$2</sub>')
+}
+function sampleSQL(p){
+ return p.setup?'-- 前面几步用过的表和数据\n'+p.setup+'\n\n-- 这一步，试着改下面的语句\n'+p.value:p.value
+}
+function printedResult(s,live=false){
+ const cap='<span class="result-cap">'+(live?'刚刚运行 · ':'')+H(s.title)+'</span>';
+ return s.cols.length?'<div class="outputTable">'+cap+table(s.cols,s.rows)+'</div>':'<p class="executed">'+cap+'</p>'
+}
+function bookCode(b,i){
+ const {lang,label,value,snapshot}=b;
+ const how=lang==='paper'?'按课件手写':lang==='template'?'片段':lang==='math'?'推导':'';
+ const title='<figcaption>'+(how?'<span>'+how+'</span>':'')+H(label)+'</figcaption>';
+ const tools=btn('copy','复制','codebutton',i)+(snapshot?btn('runSample','重新运行','codebutton',i)+btn('editSample','试一试 ↗','codebutton',i,'title="带上所需的表和数据，进入 SQL 实验室"'):'');
+ const code='<pre tabindex="0"'+(lang==='math'?' class="mathline"':'')+'><code>'+(lang==='math'?mathText(value):codeFormat(value))+'</code></pre>';
+ const out=snapshot?'<div class="inline-output" aria-live="polite">'+printedResult(snapshot)+'</div>':'';
+ return '<figure class="codecard bookcode">'+title+'<div class="codepage">'+code+'<div class="bookactions">'+tools+'</div></div>'+out+'</figure>'
+}
+function bookDiagram(name){
+ const figs={
+   join:['按相同的学号匹配，不按位置匹配','<div class="join-pair"><div><b>学生名册</b>'+table(['学号','姓名'],Diagrams.joinSample.left)+'</div><div><b>选课单</b>'+table(['学号','课号'],Diagrams.joinSample.right)+'</div></div>'],
+   levels:['三级模式与两级映像','<div class="levels-figure"><div><b>外模式</b><span>学生查自己的成绩，教师看全班</span></div><small>↕　外模式与模式的映像</small><div><b>模式</b><span>学生、课程、选课三张表的定义</span></div><small>↕　模式与内模式的映像</small><div><b>内模式</b><span>数据文件、页与索引的安排</span></div></div>'],
+   er:['学生与课程的多对多联系，成绩属于选课',Diagrams.er(2)],
+   school:['前两条一对多，最后一条多对多','<div class="relation-lines"><div>系</div><span>1 ── n</span><div>班级</div><div>班级</div><span>1 ── n</span><div>学生</div><div>学生</div><span>m ── n</span><div>课程</div></div>'],
+   btree:['根节点指路，叶页从左往右串起来','<div class="treeRoot">20　│　50</div><svg class="branches" viewBox="0 0 330 32" preserveAspectRatio="none" aria-hidden="true"><path d="M165 0 L55 32 M165 0 V32 M165 0 L275 32" fill="none" stroke="currentColor" stroke-width="1.4"/></svg><div class="leaves"><div>5　10</div><span>→</span><div>20 30 40</div><span>→</span><div>50 52 60</div></div>'],
+   serial:['A 上要求 T1 在前，B 上又要求 T2 在前','<svg viewBox="0 0 330 138" role="img" aria-label="T1 按 A 指向 T2，T2 按 B 指回 T1"><g stroke="currentColor" fill="none" stroke-width="1.4"><circle cx="56" cy="69" r="26"/><circle cx="274" cy="69" r="26"/><path d="M76 53 Q165 9 254 53 l-12 -14 M254 53 l-18 1 M254 85 Q165 129 76 85 l12 14 M76 85 l18 -1"/></g><g text-anchor="middle" fill="currentColor" font-size="18"><text x="56" y="75">T1</text><text x="274" y="75">T2</text><text x="165" y="21">A</text><text x="165" y="132">B</text></g></svg>']
+ };
+ const [caption,inner]=figs[name];
+ return '<figure class="bookfig fig-'+name+'">'+inner+'<figcaption>'+H(caption)+'</figcaption></figure>'
+}
+function writing(b){
+ const answer=b.sql?'<pre tabindex="0"><code>'+codeFormat(b.answer)+'</code></pre>':'<p>'+(b.answer.includes('_{')?mathText(b.answer):rich(b.answer))+'</p>';
+ return '<section class="writing" id="quiz"><h2>在纸上写一遍</h2><p>'+rich(b.value)+'</p>'+
+ '<details><summary>卡住了，看一点提示</summary><p>'+rich(b.hint)+'</p></details>'+
+ '<details><summary>写好了，对照答案</summary>'+answer+'<p>'+rich(b.why)+'</p></details></section>'
 }
 function block(b,i){
  const {type,value}=b;
  if(type==='text')return '<p>'+rich(value)+'</p>';
  if(type==='quote')return '<blockquote>'+rich(value)+'</blockquote>';
- if(type==='section')return '<h2 id="s'+i+'"><a class="sectnum" href="#learn/'+cur.id+'/s'+i+'">'+(cur.parts.slice(0,i).filter(x=>x.type==='section').length+1).toString().padStart(2,'0')+'</a><span>'+H(value)+'</span></h2>';
- if(type==='code'){
-  const run=['full','schema','parents','empty'].includes(b.lang);
-  return (b.qid?'<p class="caseprompt"><b>随堂例题</b> '+H(b.label)+'</p>':'')+codeBox(b.value,{lang:b.lang,title:b.qid?'':b.label,action:run?'runSample':'',value:String(i),sample:true})
- }
+ if(type==='section')return '<h2 id="s'+i+'"><a href="#learn/'+cur.id+'/s'+i+'">'+H(value)+'</a></h2>';
+ if(type==='code')return bookCode(b,i);
+ if(type==='write')return writing(b);
+ if(type==='diagram')return bookDiagram(value);
  if(type==='table')return table(b.rows[0],b.rows.slice(1));
- if(type==='demo')return '<figure class="demo demo-'+value+'" data-demo="'+value+'">'+demo(value)+'</figure>';
+ if(type==='demo')return '<details class="explore"><summary>动手试试　'+H(b.label)+'</summary><figure class="demo demo-'+value+'" data-demo="'+value+'">'+demo(value)+'</figure></details>';
  if(type==='tip'||type==='trap'){
-  let [title,bdy]=value.split('|');return '<aside class="callout '+type+'"><b>'+H(title)+'</b><p>'+rich(bdy)+'</p></aside>'
+  const [title,body]=value.split('|');return '<aside class="callout '+type+'"><b>'+H(title)+'</b><p>'+rich(body)+'</p></aside>'
  }
- if(type==='next'){let [k,t]=value.split('|');return '<p class="crosslink">'+sign('book',16)+lessonLink(k,t)+'</p>'}
  return ''
 }
-function rail(){
- return '<div class="rail-title">本节提纲</div><nav class="inpage">'+cur.parts.map((b,i)=>b.type==='section'?'<a href="#learn/'+cur.id+'/s'+i+'" data-s="s'+i+'">'+H(b.value)+'</a>':'').join('')+'<a data-s="quiz" href="#learn/'+cur.id+'/quiz">拿纸练一遍</a></nav><div class="side-links">'+btn('tables',sign('stack',17)+'三表结构和数据','textbtn')+'<a href="#examples">例 3.1～3.99 索引</a><a href="#wrong">错题本 · '+wrong().length+'</a></div><div class="rail-note">纸上先写，网页核对。<br>分值与模拟卷均为自编。<br>'+btn('about','查看编写依据','textbtn')+'</div>'
+function outline(){
+ const links=cur.parts.map((b,i)=>b.type==='section'?'<a href="#learn/'+cur.id+'/s'+i+'" data-s="s'+i+'">'+H(b.value)+'</a>':'').join('');
+ return '<div class="outline-links"><b>这一节</b><nav class="inpage">'+links+'<a data-s="quiz" href="#learn/'+cur.id+'/quiz">在纸上写一遍</a></nav></div>'
 }
 function learn(){
- let n=L.indexOf(cur),done=mem.seen[cur.id];mem.last=cur.id;save();
- const guided=cur.chapter?'第 '+num(cur.chapter)+' 章　'+topics[cur.chapter]:'零基础导读';
- const body='<div class="kicker"><span class="tag">'+guided+'</span><span>第 '+(n+1)+' / '+L.length+' 节</span></div><h1>'+H(cur.title)+'</h1><div class="source">'+sign('book',15)+'<span>'+H(cur.ref)+'</span></div><div class="copybody">'+cur.parts.map(block).join('')+'</div>';
+ const n=L.indexOf(cur),done=mem.seen[cur.id];mem.last=cur.id;save();
+ const heading=cur.chapter?cur.num+'　'+topics[cur.chapter]:'导读　手写第一张表';
+ const body='<header class="chapterhead"><div class="chapterline"><span>'+H(heading)+'</span><span>'+(n+1)+' / '+L.length+'</span></div><h1>'+H(cur.title)+'</h1></header><div class="copybody">'+cur.parts.map(block).join('')+'</div>';
  const links=cur.practice.map(id=>{let q=qs[id];return '<a class="prlink" href="#practice/'+id+'"><small>'+groups[q.kind]+' · '+id+'</small><span>'+H(q.stem.split('\n')[0])+'</span><b>'+(mem.records[id]?.correct?'✓':'›')+'</b></a>'}).join('');
- const end='<section id="quiz" class="endbox"><h2>拿纸练一遍</h2><p class="fine">合上示例，独立手写。点题目可对照答案、核分和重做。</p>'+links+'</section><div class="lessonbottom">'+btn('read',done?sign('check')+' 已读完，取消标记':'标记本节已读',done?'outline':'primary',cur.id)+(n<L.length-1?'<a class="turn" href="#learn/'+L[n+1].id+'">下一节　'+H(L[n+1].title)+'</a>':'<a class="turn" href="#exam">去做模拟卷</a>')+'</div>';
- root.className='layout';root.innerHTML='<aside class="left" id="toc">'+directory()+'</aside><main class="article">'+body+end+'</main><aside class="right">'+rail()+'</aside>';
+ const practice='<details class="endbox"><summary>再练几道同类题（'+cur.practice.length+'）</summary>'+links+'</details>';
+ const extra=cur.parts.find(t=>t.type==='next')?.value.split('|');
+ const next=L[n+1],prev=L[n-1];
+ const quick=extra?'<p class="quicklesson">'+lessonLink(extra[0],(n===0?'想先练 SQL？　':'接着练　')+extra[1]+' →')+'</p>':'';
+ const meta='<div class="bookcredits"><span>课件对应　'+H(cur.ref)+'</span>'+btn('read',done?'✓ 已读完，取消标记':'标记本节已读','textbtn',cur.id,'aria-pressed="'+!!done+'"')+'</div>';
+ const foot='<footer class="bookfoot">'+practice+quick+meta+'<nav aria-label="前后节">'+(prev?lessonLink(prev.id,'← 上一节　'+prev.title):btn('menu','查看全书目录','textbtn'))+(next?lessonLink(next.id,'下一节　'+next.title+' →'):'<a href="#exam">去做模拟卷 →</a>')+'</nav></footer>';
+ root.className='layout booklayout';root.innerHTML='<main class="article book">'+body+foot+'</main>';
 }
 function pageIntro(title,sub,tag='考场训练'){
  return '<div class="pagelead"><span class="tag">'+H(tag)+'</span><h1>'+H(title)+'</h1><p>'+H(sub)+'</p></div>'
@@ -291,7 +338,7 @@ function search(){
  const field=byId('query');
  function refresh(){
   const w=field.value.trim().toLowerCase();
-  const lessons=L.filter(l=>[l.title,l.ref,topics[l.chapter],l.parts.map(v=>[v.value,v.label,v.rows?.flat().join(' ')].join(' ')).join(' ')].join(' ').toLowerCase().includes(w));
+  const lessons=L.filter(l=>[l.title,l.ref,topics[l.chapter],l.parts.map(v=>[v.value,v.label,v.answer,v.rows?.flat().join(' ')].join(' ')).join(' ')].join(' ').toLowerCase().includes(w));
   const questions=Q.filter(q=>[q.id,q.stem,groups[q.kind]].join(' ').toLowerCase().includes(w));
   const exs=w?matchingExamples(w):[];
   function links(h,rows){return rows.length?'<b class="foundlabel">'+h+'</b>'+rows.map(([url,t,s])=>'<a href="#'+url+'"><b>'+H(t)+'</b><small>'+H(s)+'</small></a>').join(''):''}
@@ -302,7 +349,7 @@ function search(){
 function progress(){
  let y=window.scrollY,h=document.documentElement.scrollHeight-innerHeight;
  const indicator=$('.readingbar i');if(indicator)indicator.style.width=Math.min(100,Math.max(0,100*y/Math.max(1,h)))+'%';
- if(view!=='learn')return;
+ if(view!=='learn'||!mod.open)return;
  const arr=$$('[data-s]');if(!arr.length)return;
  let now=arr[0];for(let a of arr){if(byId(a.dataset.s)?.getBoundingClientRect().top<167)now=a}
  if(y>=h-4)now=arr.at(-1);
@@ -332,7 +379,6 @@ function routePage(){
  document.title=($('.article h1')?.textContent||$('main h1')?.textContent||(view==='practice'?slug+' 专项练习':'期末复习'))+' · 图解数据库';
  const destination=view==='learn'&&/^s\d+$|^quiz$/.test(chunks[2]||'')?byId(chunks[2]):null;
  if(destination)destination.scrollIntoView();else scrollTo(0,0);
- if($('.left .here')){let panel=$('.left'),here=$('.left .here');if(here.offsetTop>panel.clientHeight-80)panel.scrollTop=here.offsetTop-120}
  progress()
 }
 async function copyText(t){
@@ -391,7 +437,7 @@ document.addEventListener('click',async e=>{
  }
  if(d.calc){Diagrams.closure(b.closest('[data-closure]'),d.calc);return}
  switch(d.act){
-  case 'menu':showModal('学习目录','<div class="drawernav">'+sections.map(([a,t])=>'<a href="#'+(a==='learn'?'learn/'+(mem.last||'start'):a)+'">'+t+'</a>').join('')+'<a href="#wrong">错题本</a></div><div class="drawerbody">'+directory()+'</div>','drawer');break;
+  case 'menu':showModal('学习目录','<div class="drawernav">'+sections.map(([a,t])=>'<a href="#'+(a==='learn'?'learn/'+(mem.last||'start'):a)+'">'+t+'</a>').join('')+'<a href="#wrong">错题本</a></div><div class="drawerbody">'+(view==='learn'?outline():'')+directory()+'</div>','drawer');progress();break;
   case 'close':mod.close();break;
   case 'tables':tables(v||'Student');break;
   case 'about':about();break;
@@ -399,16 +445,19 @@ document.addEventListener('click',async e=>{
   case 'night':settings.dark=!settings.dark;theme();nav();progress();break;
   case 'size':settings.zoom=(settings.zoom+1)%3;theme();toast(['紧凑字号','标准字号','大字号'][settings.zoom]);break;
   case 'read':
-   mem.seen[v]=!mem.seen[v];save();b.innerHTML=mem.seen[v]?sign('check')+' 已读完，取消标记':'标记本节已读';b.className=mem.seen[v]?'outline':'primary';byId('toc').innerHTML=directory();toast(mem.seen[v]?'已记录学习进度':'已取消');break;
-  case 'copy':copyText(b.closest('figure').querySelector('pre').textContent);break;
+   mem.seen[v]=!mem.seen[v];save();b.textContent=mem.seen[v]?'✓ 已读完，取消标记':'标记本节已读';b.setAttribute('aria-pressed',String(mem.seen[v]));toast(mem.seen[v]?'已记录学习进度':'已取消');break;
+  case 'copy':copyText(b.closest('.bookcode')?cur.parts[+v].value:b.closest('figure').querySelector('pre').textContent);break;
   case 'runSample':{
    const p=cur.parts[+v],holder=b.closest('.codecard').querySelector('.inline-output');
-   b.disabled=true;
-   await runSQL(holder,{mode:p.lang,sql:p.value});
-   holder.insertAdjacentHTML('beforeend','<div class="actions">'+btn('editSample','改一改这段 SQL','outline mini',v)+btn('foldOutput','收起结果','textbtn')+'</div>');b.disabled=false;break
+   b.disabled=true;b.textContent='运行中…';
+   try{
+    const result=await workerCall({mode:p.lang,sql:sampleSQL(p)}),live=result.entries.at(-1);
+    holder.innerHTML=printedResult({...p.snapshot,rows:live.rows,cols:live.cols},true);
+   }catch(e){holder.innerHTML=printedResult(p.snapshot)+sqlError(e)}
+   finally{b.disabled=false;b.textContent='重新运行'}
+   break
   }
-  case 'foldOutput':b.closest('.inline-output').innerHTML='';break;
-  case 'editSample':loadLab(cur.parts[+v].value,cur.parts[+v].lang);break;
+  case 'editSample':{const p=cur.parts[+v];loadLab(sampleSQL(p),p.lang);break}
   case 'transfer':loadLab(qs[v].answer,qs[v].kind==='ddl'?(qs[v].target==='SC'?'parents':'empty'):'full');break;
   case 'runLab':b.disabled=true;await runSQL(byId('lab-result'),{mode:lab.mode,sql:byId('labsql').value});b.disabled=false;break;
   case 'clearLab':loadLab('',lab.mode);break;

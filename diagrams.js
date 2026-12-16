@@ -49,6 +49,7 @@ function avg(a){const nums=a.filter(v=>v!=null);return nums.length?+(nums.reduce
 function gradeGroups(list=sc){
  return st.filter(s=>list.some(r=>r[0]===s[0])).map(s=>[s[0],s[1],list.filter(r=>r[0]===s[0]).map(r=>r[2])])
 }
+const joinSample={left:[['01','林溪'],['02','刘晨'],['06','王宇']],right:[['01','81001'],['01','81002'],['02','81001'],['02','81002']]};
 function demo(name,k=0){
  if(quick[name]){const [t,r]=quick[name];return box('切换对照',t,chips(r.map(v=>v[0]),k)+note(r[k][1],r[k][2]))}
  const studentCols=meta.Student[1];
@@ -99,10 +100,10 @@ function demo(name,k=0){
    return box('可单步推演','17 行选课怎么变成 4 行答案？',chips(opts,k)+note(...t)+'<div class="scrollRows">'+grid+'</div>'+pager(k,5))
  }
  if(name==='join'){
-   const left=[['01','林溪'],['02','刘晨'],['06','王宇']],right=[['01','81001'],['01','81002'],['02','81002']];
+   const {left,right}=joinSample;
    const out=left.flatMap(([id,n])=>{let found=right.filter(r=>r[0]===id);return found.length?found.map(x=>[id,n,x[1]]):k?[ [id,n,null]]:[]});
    return box('局部小样本','切换连接方式，盯住王宇这一行',chips(['INNER JOIN','LEFT JOIN','数一数'],k)+'<div class="twotab">'+table(['学号','姓名'],left)+table(['学号','课号'],right)+'</div><div class="arrowdown">↓　按学号匹配</div>'+
-    (k<2?table(['学号','姓名','课号'],out,{row:k?3:-1}):table(['姓名','COUNT(*)','COUNT(x.Cno)'],left.map(([i,n])=>[n,out.filter(r=>r[0]===i).length,out.filter(r=>r[0]===i&&r[2]).length]),{row:2}))+note(['只保留匹配的组合','多出王宇的一行','一行不等于一门课'][k],['王宇有学生记录，但没有匹配的选课行。','王宇右侧的课号补成 NULL，其他人仍按真实匹配次数出现。','COUNT(x.Cno) 只数有值的课号，所以王宇是零门。'][k]))
+    (k<2?table(['学号','姓名','课号'],out,{row:k?out.length-1:-1}):table(['姓名','COUNT(*)','COUNT(x.Cno)'],left.map(([i,n])=>[n,out.filter(r=>r[0]===i).length,out.filter(r=>r[0]===i&&r[2]).length]),{row:2}))+note(['只保留匹配的组合','多出王宇的一行','一行不等于一门课'][k],['王宇有学生记录，但没有匹配的选课行。','王宇右侧的课号补成 NULL，其他人仍按真实匹配次数出现。','COUNT(x.Cno) 只数有值的课号，所以王宇是零门。'][k]))
  }
  if(name==='correlated'){
    const [id,n,gs]=gradeGroups()[[0,1,2,5][k]],m=avg(gs);
@@ -172,5 +173,5 @@ function closure(root,op){
  }else res+=note('还可以继续','试一试哪条规则的左部已经在绿色集合里，右部还有新属性。');
  pick('[data-answer]').innerHTML=res
 }
-g.Diagrams={demo,table,schemaView,closure,blockAnswer}
+g.Diagrams={demo,er,table,joinSample,schemaView,closure,blockAnswer}
 })(globalThis);

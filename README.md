@@ -2,7 +2,9 @@
 
 **[从第一张表开始](https://guolai806.github.io/database-final/)**　·　[专项刷题](https://guolai806.github.io/database-final/#practice)　·　[SQL 实验室](https://guolai806.github.io/database-final/#lab)　·　[模拟考试](https://guolai806.github.io/database-final/#exam)　·　[考前速记](https://guolai806.github.io/database-final/#cheat)
 
-准备一张纸、一支笔。先把给出的中文需求写成 SQL，再打开答案核对。按第 6 版课件组织的 37 节讲解、153 道自编题、3 套模拟卷和 99 个 SQL 例题位置索引，手机免登录阅读。
+只知道数据库可以存东西，也能从[第一节](notes/00.md)读起。我们先在纸上画一张两列的学生表。能在网页执行的例子都附上运行结果。37 节各有一道纸笔小题，提示和答案分开。
+
+按第 6 版课件组织的 37 节讲解、153 道自编题、3 套模拟卷和 99 个 SQL 例题位置索引，手机免登录阅读。
 
 ## 先练哪几题？
 
@@ -46,5 +48,7 @@
 可以用 [练习库脚本](campus.sql) 在一份空 SQLite 数据库中复现表格。网页打包 [sql.js](https://sql.js.org/) 1.17.0 及其本地引擎，许可与作者信息见 [LICENSE](vendor/sql-js-LICENSE.txt) 和 [AUTHORS](vendor/sql-js-AUTHORS.txt)。运行时每次新建内存库，SQL 不会发给远端判题服务。四组样本只检验部分输入，不能证明任意 SQL 在所有数据上都正确。DDL 另检查声明和关键约束。
 
 教材范围依照王珊、杜小勇、陈红《数据库系统概论》第 6 版（高等教育出版社，2023）及配套课件。本站为独立编写的非官方复习材料。保留通用 SQL 与课件写法，方言不兼容处单独标注。授权、存储过程等按纸笔语法复习。运行差异可对照 [SQLite 兼容说明](https://www.sqlite.org/quirks.html)、[聚集函数](https://www.sqlite.org/lang_aggfunc.html) 和 [外码文档](https://www.sqlite.org/foreignkeys.html)。
+
+网页版参考[零到全栈的阅读页](https://xn--ygr25xpohxwz.com/zero-to-fullstack/lessons/module-6-4/)的浅色纸张与版心设置，使用[霞鹜文楷 v1.530](https://github.com/lxgw/LxgwWenKai/releases/tag/v1.530)的网页字体子集，附[字体许可](vendor/wenkai-OFL.txt)。正文、例题与图解独立编写。
 
 学习记录只保存在当前浏览器，不自动同步到其他设备。无账号、无分析脚本。需要离线使用时可以下载仓库后在根目录运行 `python3 -m http.server 8000 --bind 127.0.0.1`，然后访问 [本地阅读页](http://127.0.0.1:8000/)。

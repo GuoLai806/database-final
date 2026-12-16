@@ -1,0 +1,187 @@
+/* 阅读页。两份字库只包含教材、练习和界面用字。许可见 vendor/wenkai-OFL.txt。 */
+@font-face {
+  font-family:"LXGW WenKai"; src:url("vendor/wenkai-regular.woff2") format("woff2");
+  font-weight:400; font-display:swap;
+}
+@font-face {
+  font-family:"LXGW WenKai"; src:url("vendor/wenkai-medium.woff2") format("woff2");
+  font-weight:500 900; font-display:swap;
+}
+:root {
+  --font:"LXGW WenKai","Noto Serif SC","Source Han Serif SC","Songti SC",serif;
+  --serif:var(--font);
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono","LXGW WenKai",monospace;
+  --body:calc(18px * var(--zoom)); --bar:57px;
+  --bg:#f2f1ea; --ink:#151613; --text:#151613; --card:#f8f7f2; --light:#eae9e0;
+  --mute:#57615a; --weak:#626b65; --rule:#dcdacf; --border:#cfcdbf; --teal:#276f64;
+  --strong:#235f55; --soft:#e4ede6; --rust:#8d4829; --rs:#efe5d8;
+  --blue:#395776; --bs:#e4eaec; --panel:#212823; --head:#2a322c;
+}
+:root[data-mode=dark] {
+  --bg:#131614; --card:#1e2320; --ink:#edecea; --text:#edecea; --mute:#b5bfb7;
+  --weak:#a7b2aa; --rule:#333b35; --border:#435147; --light:#272e2a;
+  --teal:#63c5b6; --strong:#86d6c6; --soft:#203930; --rust:#edb18e; --rs:#392e26;
+  --blue:#acceeb; --bs:#24313b; --panel:#161a18; --head:#202822;
+}
+html { font-family:var(--font); }
+#bar {background:var(--bg);border-bottom:1px solid var(--rule)}
+.topline {max-width:1110px;height:calc(var(--bar) - 1px);min-height:0;flex-wrap:nowrap;padding:0 30px;gap:22px;}
+.bookmenu,.booktitle {display:inline-flex;align-items:center;gap:7px;white-space:nowrap;color:var(--ink);min-height:42px;}
+.bookmenu {color:var(--mute);font-size:16px}
+.booktitle {font-size:20px;letter-spacing:.035em}
+.bookmenu:hover,.booktitle:hover,.book .copybody h2 a:hover {color:var(--teal)}
+.topline .tabs {flex:none;gap:23px;align-items:center;height:100%;margin-left:auto;order:0}
+.topline .tabs a {display:flex;align-items:center;font-weight:400;font-size:15px;}
+.topline .tabs a[aria-current]::after {display:none}
+.topline .tools {margin-left:4px;gap:2px;}
+.topline .tools .tool {display:inline-flex;width:36px;height:40px;padding:0;color:var(--mute);align-items:center}
+.topline .tools .font {font:400 18px var(--font)}
+.topline .tools .tool:hover {color:var(--teal);background:var(--light)}
+.readingbar {height:1px}
+.outline-links {margin:0 4px 25px;}
+.outline-links>.inpage {margin:10px 0}
+.outline-links .inpage a,.catalog summary b,.catalog a,.drawernav a {font-size:16px;line-height:1.6}
+.drawerbody .tochead {padding-inline:5px;}
+.modalHead h2 {font-size:21px}
+.layout.booklayout {display:block;width:100%;max-width:802px;padding:0 31px;margin:0 auto;}
+.article.book {font-size:var(--body);line-height:1.9;letter-spacing:.012em;padding:50px 0 82px;min-width:0;overflow-wrap:break-word;line-break:auto}
+.chapterhead {margin:0 0 1.7em;}
+.chapterline {display:flex;align-items:center;justify-content:space-between;font-size:.88em;letter-spacing:.06em;color:var(--mute)}
+.article.book h1 {margin:.4em 0 0;letter-spacing:.005em;font:400 clamp(29px,4.2vw,39.8px)/1.45 var(--font);text-wrap:pretty}
+.book .copybody>p,.book .copybody>p:first-child,.book .copybody blockquote+p,.book .copybody p+p {font-size:1em;line-height:1.9;margin:1.25em 0}
+.book .copybody>blockquote,.book .copybody>p+blockquote {background:none;border:0;border-left:3px solid var(--border);border-radius:0;color:var(--mute);padding:.1em 0 .1em 1em;margin:1.25em 0;line-height:1.9;font-size:1em;}
+.book .copybody strong {font-weight:600;letter-spacing:.015em;text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:var(--border)}
+.book .copybody h2,.book .copybody h2:first-child {display:block;font:400 clamp(25px,3.5vw,31px)/1.55 var(--font);letter-spacing:0;margin:1.85em 0 .66em;color:var(--ink);text-wrap:pretty}
+.book .copybody h2 a {color:inherit}
+.book .copybody>h2+p {margin-top:.85em;}
+.book :is(p,blockquote) code {font:400 .88em/1.6 var(--mono);color:var(--ink);background:var(--light);padding:.1em .29em;border-radius:3px;overflow-wrap:anywhere}
+.book .copybody>.callout {font-size:.95em;background:none;padding:.13em 0 .13em 1em;border:0;border-left:2px solid var(--teal);border-radius:0;margin:1.6em 0;color:var(--mute);line-height:1.85}
+.book .copybody>.callout p {margin:.35em 0 0}
+.book .copybody>.callout b {font-size:1em;color:var(--teal)}
+.book .copybody>.table-wrap,.book .bookcode,.book .bookfig,.book details.explore {margin:1.4em 0;}
+.book .copybody>.table-wrap,.book .outputTable .table-wrap {max-height:none;border:0;border-radius:0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:none;overflow-x:auto;overscroll-behavior-x:contain}
+.book .copybody>.table-wrap table,.book .outputTable table {table-layout:auto;width:100%;font-size:.94em;background:none}
+.book .table-wrap :is(th,td) {line-height:1.66;vertical-align:top;padding:.49em .83em;font-size:inherit;border-color:var(--rule);overflow-wrap:break-word}
+.book .copybody>.table-wrap :is(th:first-child,td:first-child) {width:auto}
+.book .table-wrap tr:last-child td {border-bottom:0}
+.book .table-wrap thead th {font-weight:500;color:var(--ink);background:var(--light);position:static}
+.book .table-wrap tbody td {background:none}
+.book .copybody>.table-wrap td,.book .copybody>.table-wrap th {white-space:normal;word-break:normal;min-width:4.3em;}
+.book .outputTable :is(th,td) {white-space:nowrap;letter-spacing:0;}
+.book .outputTable .null {border:0;color:var(--mute);font:italic .87em var(--mono);background:none;padding:0}
+.book .bookcode {background:none;border:0;border-radius:0;color:var(--text);overflow:visible;letter-spacing:0}
+.book figcaption,.book .result-cap {display:block;color:var(--mute);font:400 .88em/1.65 var(--font)}
+.book .bookcode figcaption {margin:0 0 .55em;}
+.book .bookcode figcaption span {display:inline-block;color:var(--teal);margin-right:.8em}
+.book .codepage,.book .writing pre {background:var(--card);border:1px solid var(--rule);border-radius:5px;}
+.book .bookcode pre,.book .writing pre {margin:0;white-space:pre-wrap;overflow-wrap:anywhere;padding:1em 1.2em .6em;font:400 calc(15.5px * var(--zoom))/1.8 var(--mono);color:var(--ink);background:none;tab-size:4;letter-spacing:0;}
+.book .writing pre {background:var(--card);padding-bottom:1em}
+.book pre code {font:inherit;background:none;padding:0;color:inherit}
+.book pre .kw {color:var(--strong);font-weight:600}
+.book pre .str {color:var(--rust)}
+.book pre .num {color:var(--blue)}
+.book pre .comment {color:var(--mute)}
+.bookactions {display:flex;align-items:center;justify-content:flex-end;gap:1em;padding:0 .86em .2em;line-height:1;}
+.book .bookactions .codebutton {display:inline-flex;align-items:center;color:var(--mute);background:none;border:0;padding:0 .12em;min-height:33px;font:400 14px var(--font);}
+.book .bookactions .codebutton:last-child {color:var(--teal)}
+.book .bookactions .codebutton:hover {text-decoration:underline;text-underline-offset:.2em}
+.book .inline-output:not(:empty) {background:none;border:0;border-radius:0;margin:.57em 0 0;padding:0}
+.book .executed,.book .outputTable {background:none;padding:0;margin:0;line-height:1.7;font-size:1em}
+.book .outputTable .table-wrap {margin-top:.46em}
+.book .writing {margin:3em 0 0;padding-top:1.8em;border-top:1px solid var(--border)}
+.book .copybody .writing h2 {margin:0 0 .8em}
+.book .writing details,.book .explore,.bookfoot .endbox {padding:0;margin:0;border:0;background:none;}
+.book .writing summary,.book .explore>summary,.bookfoot .endbox>summary {color:var(--teal);font-size:.93em;font-weight:400;line-height:1.7;padding:.35em 0;cursor:pointer;list-style-position:inside;}
+.book .writing summary:hover,.book .explore>summary:hover,.bookfoot .endbox>summary:hover {text-decoration:underline;text-underline-offset:.25em}
+.book .writing details p {margin:.45em 0 .9em;line-height:1.85}
+.book .writing>p {margin:.6em 0 1em}
+.book .explore .demo {background:var(--card);padding:1em;border-radius:4px;margin:.5em 0;border-color:var(--border)}
+.book .bookfig {text-align:center;padding:1.25em .5em .7em;max-width:100%;}
+.book .bookfig figcaption {margin-top:1em}
+.book .bookfig svg {width:100%;display:block;max-width:455px;margin:auto;}
+.book .fig-serial svg {color:var(--teal);max-width:360px}
+.book .bookfig .branches {max-width:none;height:40px;}
+.book .fig-btree {max-width:510px;margin:1.55em auto}
+.book .fig-btree .leaves>div {font:400 .95em var(--font);padding:.55em 0;word-spacing:.3em;border-radius:2px;white-space:nowrap}
+.levels-figure {max-width:450px;margin:auto;}
+.levels-figure>div {display:flex;justify-content:flex-start;align-items:baseline;text-align:left;gap:1em;padding:.55em 1em;border:1px solid var(--border);background:var(--card)}
+.levels-figure>div b {min-width:3.1em;color:var(--teal);font-weight:500}
+.levels-figure small {display:block;color:var(--mute);line-height:2.6}
+.relation-lines {display:grid;max-width:360px;margin:auto;grid-template-columns:1fr auto 1fr;align-items:center;gap:.7em 0}
+.relation-lines div {border:1px solid var(--border);background:var(--card)}
+.relation-lines span {margin:0 .6em;color:var(--teal)}
+.bookfoot {margin-top:.4em;}
+.bookfoot .endbox .prlink {background:none;font-size:.9em}
+.bookfoot .endbox .prlink span {font-size:inherit;font-weight:400}
+.bookfoot .quicklesson {margin:1.6em 0;font-size:.95em;}
+.bookcredits {display:flex;align-items:center;gap:12px 20px;justify-content:space-between;flex-wrap:wrap;color:var(--mute);margin:1.9em 0 1.25em;font-size:.86em}
+.bookcredits button {font-size:inherit}
+.bookfoot nav {display:flex;gap:20px;justify-content:space-between;align-items:baseline;border-top:1px solid var(--border);padding-top:1.6em;font-size:.94em;}
+.bookfoot nav a {max-width:48%;line-height:1.8}
+.bookfoot nav a:last-child {margin-left:auto;text-align:right;}
+@media(max-width:940px) {
+ .topline .tabs {display:none}
+ .topline .tools {margin-left:auto}
+ .topline {padding:0 22px;gap:17px}
+}
+@media(max-width:650px) {
+ :root {--bar:53px}
+ .layout.booklayout {padding:0 clamp(17px,5vw,25px)}
+ .article.book {padding:29px 0 60px;letter-spacing:0}
+ .topline {gap:14px;padding:0 12px}
+ .topline .tools {gap:0}
+ .topline .tools .tool {width:36px;min-height:38px}
+ .bookmenu {gap:5px}
+ .booktitle {font-size:18px;letter-spacing:0}
+ .book .chapterhead {margin-bottom:1.45em}
+ .book .chapterline {font-size:.81em}
+ .article.book h1 {font-size:clamp(27px,7.5vw,32px)}
+ .book .copybody h2,.book .copybody h2:first-child {font-size:clamp(23px,6.2vw,26px);margin-top:1.72em}
+ .book .copybody>p,.book .copybody p+p,.book .copybody>p+blockquote,.book .copybody blockquote+p {margin:1.1em 0}
+ .book .bookcode pre,.book .writing pre {font-size:calc(13.9px * var(--zoom));line-height:1.74;padding:.9em .78em .65em;letter-spacing:-.16px;}
+ .book .bookactions {gap:.88em;padding-right:10px}
+ .book .bookactions .codebutton {min-height:35px}
+ .book .table-wrap :is(th,td) {font-size:max(15px,.93em);padding:.48em .46em}
+ .book .outputTable :is(th,td) {padding:.48em .56em}
+ .book .bookfig {padding-inline:0}
+ .book .fig-btree .leaves>div {font-size:15px;word-spacing:0}
+ .bookfoot nav {display:grid;grid-template-columns:1fr;gap:1.25em}
+ .bookfoot nav a {max-width:100%}
+ .book .levels-figure>div {gap:.65em;font-size:.9em;padding:.5em .65em}
+ .bookcredits {display:grid;gap:5px;justify-items:start}
+ .book .table-wrap td {word-break:normal}
+}
+@media(max-width:360px) {
+ .topline {gap:10px;padding:0 9px}
+ .topline .tools .tool {width:34px}
+ .bookmenu span {display:none}
+ .book .bookcode pre,.book .writing pre {font-size:calc(13px * var(--zoom))}
+}
+@media print {
+ :root,:root[data-mode=dark] {--bg:#fff;--card:#fff;--ink:#111;--text:#111;--mute:#303030;--light:#f4f4f4;--teal:#222;--rule:#ccc;--strong:#222}
+ .book .bookactions,.bookfoot,.book details.explore {display:none}
+ .layout.booklayout,.article.book {max-width:none;padding:0}
+ .book .bookcode,.book .bookfig,.book .writing {break-inside:avoid}
+ .book .copybody h2 {break-after:avoid}
+}
+
+/* 让公式保留下标，小表与纸笔题在窄屏里优先完整呈现。 */
+.book .bookcode .mathline {font:400 calc(17px * var(--zoom))/1.95 var(--font);padding-bottom:.2em}
+.book sub {font:.77em var(--mono);vertical-align:sub;margin-right:.12em}
+.book .join-pair {display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,30px);max-width:590px;margin:auto}
+.book .join-pair>div {min-width:0}
+.book .join-pair b {font-size:.95em;font-weight:400}
+.book .join-pair .table-wrap {margin-top:.7em;border-radius:0;border-block:1px solid var(--border)}
+.book .join-pair table {text-align:center;font-size:1em}
+.book .join-pair :is(td,th) {text-align:center}
+@media(max-width:410px) {
+ .book .copybody>.table-wrap :is(th,td) {min-width:2.85em;padding:.46em .35em}
+ .book .copybody>.table-wrap th,.book .copybody>.table-wrap td {overflow-wrap:anywhere}
+ .book .copybody>.table-wrap td:first-child {overflow-wrap:normal}
+ .book .outputTable :is(td,th) {padding-inline:.38em}
+ .book .outputTable th {white-space:normal;overflow-wrap:anywhere}
+ .book .join-pair .table-wrap :is(td,th) {padding-inline:.2em}
+}
+@media(min-width:336px) and (max-width:360px) {
+ .bookmenu span {display:inline}
+}
